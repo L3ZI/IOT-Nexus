@@ -1,0 +1,31 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+
+    ports:
+      - "1883:1883"
+      - "9001:9001"
+
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  postgres:
+    image: postgres:18
+    container_name: postgres
+
+    environment:
+      - POSTGRES_USER=iotuser
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=iotdb
+      - PGDATA=/var/lib/postgresql/data
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - ./postgres-data:/var/lib/postgresql
+
+    restart: unless-stopped

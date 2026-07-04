@@ -1,0 +1,6 @@
+postgres-data/
+mosquitto/data/
+mosquitto/log/
+*.log
+.env
+.env.*
